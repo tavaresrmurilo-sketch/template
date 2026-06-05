@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tipo — Banco de Templates para Redes Sociais</title>
+<meta name="description" content="Templates editoriais prontos para Instagram, TikTok e empresas. Assinatura ou compra avulsa." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3efe6;
+    --fg: #0e0e0e;
+    --muted: #6b6b6b;
+    --border: #d9d4c7;
+    --max: 1400px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); font-family: 'Hind', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .display { font-family: 'Archivo Black', sans-serif; letter-spacing: -0.02em; line-height: 0.85; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 999px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; transition: opacity .2s, background .2s, color .2s; }
+  .btn-solid { background: var(--fg); color: var(--bg); }
+  .btn-solid:hover { opacity: 0.9; }
+  .btn-outline { border: 1px solid var(--fg); }
+  .btn-outline:hover { background: var(--fg); color: var(--bg); }
+
+  header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(243,239,230,0.8); border-bottom: 1px solid var(--border); }
+  header .bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: var(--max); margin: 0 auto; }
+  header nav { display: none; gap: 32px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; }
+  @media (min-width: 768px) { header nav { display: flex; } }
+  header nav a:hover { opacity: 0.6; }
+  .logo { font-family: 'Archivo Black', sans-serif; font-size: 22px; }
+  .pill { background: var(--fg); color: var(--bg); padding: 10px 20px; border-radius: 999px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+  .hero { padding: 64px 0 96px; }
+  .hero h1 { font-size: clamp(3rem, 11vw, 11rem); margin-top: 24px; }
+  .hero h1 .italic { font-family: 'Hind', sans-serif; font-weight: 300; font-style: italic; }
+  .hero-grid { display: grid; gap: 32px; margin-top: 40px; }
+  @media (min-width: 768px) { .hero-grid { grid-template-columns: 1.5fr 1fr; gap: 64px; } .hero { padding: 96px 0 128px; } }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 580px; line-height: 1.6; }
+  .hero-cta { display: flex; flex-direction: column; gap: 12px; align-self: end; }
+
+  .marquee { overflow: hidden; background: var(--fg); color: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 24px 0; }
+  .marquee-track { display: flex; gap: 40px; white-space: nowrap; font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 5vw, 48px); animation: ticker 30s linear infinite; width: max-content; }
+  @keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+  section.block { padding: 80px 0; border-top: 1px solid var(--border); }
+  @media (min-width: 768px) { section.block { padding: 120px 0; } }
+  .h2 { font-size: clamp(2.5rem, 7vw, 6rem); margin-top: 12px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  @media (min-width: 768px) { .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; } .filters { margin-top: 0; } }
+  .chip { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); background: transparent; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer; }
+  .chip.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .grid { display: grid; gap: 24px; margin-top: 56px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { display: flex; flex-direction: column; }
+  .thumb { position: relative; overflow: hidden; background: #e7e1d2; aspect-ratio: 1/1; }
+  .thumb.vert { aspect-ratio: 9/16; }
+  .thumb .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Archivo Black', sans-serif; font-size: 28px; color: var(--fg); opacity: 0.35; }
+  .badge { position: absolute; top: 12px; left: 12px; background: rgba(243,239,230,0.92); padding: 4px 12px; border-radius: 999px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
+  .meta .num { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .meta h3 { font-family: 'Archivo Black', sans-serif; font-size: 22px; margin-top: 4px; }
+  .meta .price { font-family: 'Archivo Black', sans-serif; font-size: 20px; text-align: right; }
+  .meta .dl { display: inline-block; margin-top: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline; text-underline-offset: 4px; }
+
+  .pricing { background: var(--fg); color: var(--bg); }
+  .plans { display: grid; gap: 24px; margin-top: 64px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(243,239,230,0.2); border-radius: 12px; padding: 32px; }
+  .plan.hi { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+  .plan .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; opacity: 0.7; }
+  .plan .price { font-family: 'Archivo Black', sans-serif; font-size: 56px; margin-top: 24px; }
+  .plan .sub { font-size: 14px; opacity: 0.7; margin-top: 4px; }
+  .plan ul { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .plan li { display: flex; gap: 12px; }
+
+  footer { border-top: 1px solid var(--border); padding: 64px 0; }
+  .foot-grid { display: grid; gap: 48px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .foot-grid h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 12px; }
+  .foot-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .foot-grid .tag-line { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.05; }
+  .legal { display: flex; flex-direction: column; gap: 8px; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 24px; margin-top: 64px; font-size: 12px; color: var(--muted); }
+  @media (min-width: 768px) { .legal { flex-direction: row; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#" class="logo">TIPO/</a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#planos">Planos</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a href="#planos" class="pill">Assinar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">01 — Banco de Templates</p>
+    <h1 class="display">POSTS<br/>QUE NÃO<br/><span class="italic">passam</span> BATIDO.</h1>
+    <div class="hero-grid">
+      <p>Um banco curado de templates editoriais para Instagram, TikTok e empresas.
+        Baixe avulso ou assine para acesso ilimitado a todos os arquivos.</p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn btn-solid">Ver catálogo →</a>
+        <a href="#planos" class="btn btn-outline">Planos & preços</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Instagram</span><span>•</span><span>TikTok</span><span>•</span><span>Reels</span><span>•</span>
+    <span>Carrosséis</span><span>•</span><span>Stories</span><span>•</span><span>Empresas</span><span>•</span>
+    <span>Branding</span><span>•</span>
+    <span>Instagram</span><span>•</span><span>TikTok</span><span>•</span><span>Reels</span><span>•</span>
+    <span>Carrosséis</span><span>•</span><span>Stories</span><span>•</span><span>Empresas</span><span>•</span>
+    <span>Branding</span><span>•</span>
+  </div>
+</div>
+
+<section class="block" id="catalogo">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">02 — Catálogo</p>
+        <h2 class="display h2">Templates<br/>que falam alto.</h2>
+      </div>
+      <div class="filters">
+        <button class="chip active">Todos</button>
+        <button class="chip">Instagram</button>
+        <button class="chip">TikTok</button>
+        <button class="chip">Empresas</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card"><div class="thumb"><div class="ph">FASHION</div><span class="badge">Instagram</span></div>
+        <div class="meta"><div><p class="num">N°001 — Lifestyle</p><h3>Fashion Statement</h3></div><div><p class="price">R$19</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+      <article class="card"><div class="thumb vert"><div class="ph">SILENT</div><span class="badge">TikTok</span></div>
+        <div class="meta"><div><p class="num">N°002 — Storytelling</p><h3>Silent Story</h3></div><div><p class="price">R$24</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+      <article class="card"><div class="thumb"><div class="ph">QUOTE</div><span class="badge">Instagram</span></div>
+        <div class="meta"><div><p class="num">N°003 — Citações</p><h3>Quiet Quote</h3></div><div><p class="price">R$15</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+      <article class="card"><div class="thumb"><div class="ph">SALE 50</div><span class="badge">Empresas</span></div>
+        <div class="meta"><div><p class="num">N°004 — Promoção</p><h3>Sale 50</h3></div><div><p class="price">R$29</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+      <article class="card"><div class="thumb vert"><div class="ph">REEL</div><span class="badge">TikTok</span></div>
+        <div class="meta"><div><p class="num">N°005 — Capas</p><h3>Reel Cover</h3></div><div><p class="price">R$22</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+      <article class="card"><div class="thumb"><div class="ph">BRUSH</div><span class="badge">Empresas</span></div>
+        <div class="meta"><div><p class="num">N°006 — Branding</p><h3>Brush Brand</h3></div><div><p class="price">R$27</p><a class="dl" href="#">Baixar</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block pricing" id="planos">
+  <div class="wrap">
+    <p class="eyebrow" style="color:rgba(243,239,230,0.6)">03 — Planos</p>
+    <h2 class="display h2">Escolha como<br/>comprar.</h2>
+    <div class="plans">
+      <div class="plan">
+        <div>
+          <p class="tag">Avulso</p>
+          <p class="price">R$15+</p>
+          <p class="sub">por template</p>
+          <ul><li>→ Compra individual</li><li>→ Download imediato</li><li>→ Licença para 1 marca</li><li>→ Atualizações grátis</li></ul>
+        </div>
+        <a href="#catalogo" class="btn btn-outline" style="margin-top:32px;border-color:var(--bg);color:var(--bg)">Ver catálogo →</a>
+      </div>
+      <div class="plan hi">
+        <div>
+          <p class="tag">Mensal</p>
+          <p class="price">R$49</p>
+          <p class="sub">por mês</p>
+          <ul><li>→ Acesso a todos os templates</li><li>→ Novos drops semanais</li><li>→ Suporte por e-mail</li><li>→ Cancele quando quiser</li></ul>
+        </div>
+        <a href="#" class="btn btn-solid" style="margin-top:32px">Assinar mensal →</a>
+      </div>
+      <div class="plan">
+        <div>
+          <p class="tag">Anual</p>
+          <p class="price">R$399</p>
+          <p class="sub">por ano · 2 meses grátis</p>
+          <ul><li>→ Tudo do mensal</li><li>→ Acesso antecipado</li><li>→ Pedidos sob demanda</li><li>→ Licença comercial estendida</li></ul>
+        </div>
+        <a href="#" class="btn btn-outline" style="margin-top:32px;border-color:var(--bg);color:var(--bg)">Assinar anual →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="sobre">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="tag-line">Templates que poupam horas — e parecem feitos à mão.</p>
+      <div><h4>Navegar</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#planos">Planos</a></li><li><a href="#">Drops</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>ola@tipo.studio</li><li>@tipo.studio</li></ul></div>
+    </div>
+    <div class="legal">
+      <p>© <span id="y"></span> Tipo Studio. Todos os direitos reservados.</p>
+      <p>Feito com cuidado tipográfico.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  }));
+</script>
+</body>
+</html>
